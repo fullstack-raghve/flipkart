@@ -1,0 +1,17 @@
+{
+  "name": "Flipkart",
+  "short_name": "Flipkart",
+  "description": "Buy electronics, fashion, home appliances and more at the best prices.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1f3f6",
+  "theme_color": "#2874f0",
+  "icons": [
+    {
+      "src": "/flipkart-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

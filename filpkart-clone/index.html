@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flipkart — India's Fashion, Electronics &amp; More Online Store</title>
+    <meta name="description" content="Buy electronics, fashion, home appliances and more at the best prices. Free shipping on orders above ₹499." />
+
+    <!-- Theme colour — Android Chrome tab + PWA splash screen -->
+    <meta name="theme-color" content="#2874f0" />
+
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self' https://checkout.razorpay.com;
+               style-src 'self' 'unsafe-inline';
+               img-src 'self' https: data: http://localhost:3001;
+               connect-src 'self' http://localhost:3001 https://dummyjson.com https://api.dicebear.com ws://localhost:5173 ws://127.0.0.1:5173;
+               frame-src https://api.razorpay.com;" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/flipkart-icon.svg" />
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Performance: preconnect to critical API origins -->
+    <link rel="preconnect" href="https://cdn.dummyjson.com" />
+    <link rel="preconnect" href="https://dummyjson.com" />
+    <!-- DNS-prefetch for Unsplash CDN (hero banner + category cards are below the fold) -->
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+
+    <!-- LCP Critical: preload hero banner with responsive srcset so the browser
+         fetches the right resolution before JS executes -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80"
+      imagesrcset="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=640&q=75 640w,
+                   https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1024&q=80 1024w,
+                   https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80 1200w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
+    <!-- Critical inline CSS to prevent FOUC -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f1f3f6; }
+      #root { min-height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
